@@ -1,0 +1,357 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Browse" xml:space="preserve">选择文件</sys:String>
+    <sys:String x:Key="Reload" xml:space="preserve">重新载入</sys:String>
+    <sys:String x:Key="ReloadTip" xml:space="preserve">从磁盘重新读取当前工作簿</sys:String>
+    <sys:String x:Key="Release" xml:space="preserve">释放文件</sys:String>
+    <sys:String x:Key="ReleaseTip" xml:space="preserve">取消体检并卸载当前工作簿</sys:String>
+    <sys:String x:Key="Macros" xml:space="preserve">宏列表</sys:String>
+    <sys:String x:Key="Search" xml:space="preserve">搜索宏或模块</sys:String>
+    <sys:String x:Key="ButtonBound" xml:space="preserve">[按钮绑定]</sys:String>
+    <sys:String x:Key="Iteration" xml:space="preserve">迭代参数</sys:String>
+    <sys:String x:Key="Iterate" xml:space="preserve">启用循环引用迭代 (Iteration)</sys:String>
+    <sys:String x:Key="Limit" xml:space="preserve">最大迭代次数 · MaxIterations</sys:String>
+    <sys:String x:Key="LimitTip" xml:space="preserve">100 至 10000 的整数</sys:String>
+    <sys:String x:Key="Tolerance" xml:space="preserve">收敛误差精度 · MaxChange</sys:String>
+    <sys:String x:Key="ToleranceTip" xml:space="preserve">支持科学计数法或小数，例如 1E-10、0.000001</sys:String>
+    <sys:String x:Key="Presets" xml:space="preserve">⚡ 计算场景</sys:String>
+    <sys:String x:Key="Customize" xml:space="preserve">快捷预设 · 下方开关可自由组合</sys:String>
+    <sys:String x:Key="MacroMode" xml:space="preserve">宏与迭代</sys:String>
+    <sys:String x:Key="ColumnMode" xml:space="preserve">列式直算</sys:String>
+    <sys:String x:Key="HybridMode" xml:space="preserve">双擎协同</sys:String>
+    <sys:String x:Key="Audit" xml:space="preserve">Excel 抽样复核</sys:String>
+    <sys:String x:Key="AuditTip" xml:space="preserve">列式直算始终执行独立单格自检。勾选后再用一个独立 Excel 实例只读复核输出文件。</sys:String>
+    <sys:String x:Key="CopyTip" xml:space="preserve">复制当前宏源码</sys:String>
+    <sys:String x:Key="Copy" xml:space="preserve">复制</sys:String>
+    <sys:String x:Key="ReadOnly" xml:space="preserve">只读</sys:String>
+    <sys:String x:Key="Choose" xml:space="preserve">选择左侧宏以预览 VBA 源码</sys:String>
+    <sys:String x:Key="Workers" xml:space="preserve">并发核心</sys:String>
+    <sys:String x:Key="Serial" xml:space="preserve">1 核 · 全兼容串行</sys:String>
+    <sys:String x:Key="Two" xml:space="preserve">2 核</sys:String>
+    <sys:String x:Key="Four" xml:space="preserve">4 核</sys:String>
+    <sys:String x:Key="Eight" xml:space="preserve">8 核</sys:String>
+    <sys:String x:Key="Solver" xml:space="preserve">超线性外推加速 (Aitken / Anderson)</sys:String>
+    <sys:String x:Key="SolverTip" xml:space="preserve">需开启循环引用迭代。以 MaxChange 为目标。残差大于 1E-6 时尝试一次原生迭代，未达标的结果单独列入 Run Log。</sys:String>
+    <sys:String x:Key="KeepBest" xml:space="preserve">未达标时保留最优值并记录档位。</sys:String>
+    <sys:String x:Key="Fold" xml:space="preserve">自动折叠宏内连续重复 Calculate</sys:String>
+    <sys:String x:Key="Optimize" xml:space="preserve">副本公式提速 (内存哈希直算 · 去易失 · 整列裁边)</sys:String>
+    <sys:String x:Key="OptimizeTip" xml:space="preserve">仅在内存与后台副本加速，原表公式无损保留。</sys:String>
+    <sys:String x:Key="Thin" xml:space="preserve">明细大表瘦身 (超千行同构表仅留前 10 行公式)</sys:String>
+    <sys:String x:Key="ThinTip" xml:space="preserve">第 11 行起转静态值；默认不勾保留全公式。</sys:String>
+    <sys:String x:Key="Events" xml:space="preserve">允许触发工作表事件 (EnableEvents)</sys:String>
+    <sys:String x:Key="EventsTip" xml:space="preserve">仅在执行所选宏时打开事件。载入副本、写回结果期间保持关闭。</sys:String>
+    <sys:String x:Key="Trust" xml:space="preserve">仅限可信工作簿，事件代码可能修改其他单元格。</sys:String>
+    <sys:String x:Key="Slim" xml:space="preserve">物理脱水</sys:String>
+    <sys:String x:Key="SlimTip" xml:space="preserve">移除副本打印设置，禁用外链刷新。</sys:String>
+    <sys:String x:Key="Redraw" xml:space="preserve">锁定屏幕刷新</sys:String>
+    <sys:String x:Key="Independent" xml:space="preserve">多核适用于独立计算步，无法分片时自动转为串行。</sys:String>
+    <sys:String x:Key="Console" xml:space="preserve">运行控制台</sys:String>
+    <sys:String x:Key="ClearTip" xml:space="preserve">清空日志</sys:String>
+    <sys:String x:Key="Clear" xml:space="preserve">清空</sys:String>
+    <sys:String x:Key="ExportTip" xml:space="preserve">导出最近一次运行的精度分布、异常明细和时间轴</sys:String>
+    <sys:String x:Key="Export" xml:space="preserve">下载 Run Log</sys:String>
+    <sys:String x:Key="OpenTip" xml:space="preserve">在独立 Excel 窗口打开结果。按住 Shift 点击可在文件夹中选中文件。</sys:String>
+    <sys:String x:Key="Open" xml:space="preserve">打开结果文件</sys:String>
+    <sys:String x:Key="Elapsed" xml:space="preserve">总耗时</sys:String>
+    <sys:String x:Key="SpeedTip" xml:space="preserve">累计分片用时 ÷ 并行计算阶段的墙钟时间，不含启动与合并。</sys:String>
+    <sys:String x:Key="Speed" xml:space="preserve">估算加速比</sys:String>
+    <sys:String x:Key="Folder" xml:space="preserve">打开结果文件夹</sys:String>
+    <sys:String x:Key="Stop" xml:space="preserve">中止</sys:String>
+    <sys:String x:Key="StopTip" xml:space="preserve">中止当前计算，丢弃本次未完成的结果</sys:String>
+    <sys:String x:Key="Switch" xml:space="preserve">EN</sys:String>
+    <sys:String x:Key="SwitchTip" xml:space="preserve">Switch to English</sys:String>
+    <sys:String x:Key="Fatal" xml:space="preserve">工作台遇到异常，已关闭后台进程。</sys:String>
+    <sys:String x:Key="ReportFilter" xml:space="preserve">Markdown 文档|*.md|文本文件|*.txt</sys:String>
+    <sys:String x:Key="ChooseFile" xml:space="preserve">选择 Excel 工作簿</sys:String>
+    <sys:String x:Key="WorkbookFilter" xml:space="preserve">Excel 工作簿|*.xlsm;*.xlsb;*.xlsx</sys:String>
+    <sys:String x:Key="Phrase000" xml:space="preserve">拖入 Excel 工作簿</sys:String>
+    <sys:String x:Key="Phrase001" xml:space="preserve">支持 .xlsm / .xlsb / .xlsx 文件，原文件只读</sys:String>
+    <sys:String x:Key="Phrase002" xml:space="preserve">工作台已就绪。请选择本地工作簿，仅运行可信来源的宏。</sys:String>
+    <sys:String x:Key="Phrase003" xml:space="preserve">已复制预览内容。</sys:String>
+    <sys:String x:Key="Phrase004" xml:space="preserve">请在空闲时拖入一个 .xlsm、.xlsb 或 .xlsx 文件。</sys:String>
+    <sys:String x:Key="Phrase005" xml:space="preserve">请拖入一个 .xlsm、.xlsb 或 .xlsx 工作簿。</sys:String>
+    <sys:String x:Key="Phrase006" xml:space="preserve">已释放工作簿。</sys:String>
+    <sys:String x:Key="Phrase007" xml:space="preserve">工作簿离线公式体检摘要</sys:String>
+    <sys:String x:Key="Phrase008" xml:space="preserve">正在扫描公式和跨表引用…</sys:String>
+    <sys:String x:Key="Phrase009" xml:space="preserve">选择宏后显示检测结果</sys:String>
+    <sys:String x:Key="Phrase010" xml:space="preserve">全表重算不执行源工作簿宏</sys:String>
+    <sys:String x:Key="Phrase011" xml:space="preserve">未检测到相邻重复调用</sys:String>
+    <sys:String x:Key="Phrase012" xml:space="preserve">处连续调用</sys:String>
+    <sys:String x:Key="Phrase013" xml:space="preserve">每处 1 次</sys:String>
+    <sys:String x:Key="Phrase014" xml:space="preserve">宏体检</sys:String>
+    <sys:String x:Key="Phrase015" xml:space="preserve">个按钮绑定</sys:String>
+    <sys:String x:Key="Phrase016" xml:space="preserve">个预警</sys:String>
+    <sys:String x:Key="Phrase017" xml:space="preserve">[预警: 缺少表 </sys:String>
+    <sys:String x:Key="Phrase018" xml:space="preserve">内置计算</sys:String>
+    <sys:String x:Key="Phrase019" xml:space="preserve">⚡ [全表公式重算] (不运行宏)</sys:String>
+    <sys:String x:Key="Phrase020" xml:space="preserve">载入后按公式负载、可用内存与宏结构推荐</sys:String>
+    <sys:String x:Key="Phrase021" xml:space="preserve">串行锁定 1 核</sys:String>
+    <sys:String x:Key="Phrase022" xml:space="preserve">手动指定</sys:String>
+    <sys:String x:Key="Phrase023" xml:space="preserve">符合建议</sys:String>
+    <sys:String x:Key="Phrase024" xml:space="preserve">推荐</sys:String>
+    <sys:String x:Key="Phrase025" xml:space="preserve">未知</sys:String>
+    <sys:String x:Key="Phrase026" xml:space="preserve">行多区域输出分片需关闭工作表事件</sys:String>
+    <sys:String x:Key="Phrase027" xml:space="preserve">内存估算偏紧，</sys:String>
+    <sys:String x:Key="Phrase028" xml:space="preserve">将按指定的</sys:String>
+    <sys:String x:Key="Phrase029" xml:space="preserve">直算并发设为</sys:String>
+    <sys:String x:Key="Phrase030" xml:space="preserve">物理核心</sys:String>
+    <sys:String x:Key="Phrase031" xml:space="preserve">逻辑线程</sys:String>
+    <sys:String x:Key="Phrase032" xml:space="preserve">可用物理内存</sys:String>
+    <sys:String x:Key="Phrase033" xml:space="preserve">解压数据</sys:String>
+    <sys:String x:Key="Phrase034" xml:space="preserve">线程共享列数据与哈希索引</sys:String>
+    <sys:String x:Key="Phrase035" xml:space="preserve">单进程预计</sys:String>
+    <sys:String x:Key="Phrase036" xml:space="preserve">内存预算约容纳</sys:String>
+    <sys:String x:Key="Phrase037" xml:space="preserve">个进程</sys:String>
+    <sys:String x:Key="Phrase038" xml:space="preserve">区间/查找</sys:String>
+    <sys:String x:Key="Phrase039" xml:space="preserve">易失/重函数</sys:String>
+    <sys:String x:Key="Phrase040" xml:space="preserve">。内存估算仅供参考。</sys:String>
+    <sys:String x:Key="Phrase041" xml:space="preserve">待命 · 0 个后台进程</sys:String>
+    <sys:String x:Key="Phrase042" xml:space="preserve">运行中 · </sys:String>
+    <sys:String x:Key="Phrase043" xml:space="preserve">个后台进程</sys:String>
+    <sys:String x:Key="Phrase044" xml:space="preserve">正在运行</sys:String>
+    <sys:String x:Key="Phrase045" xml:space="preserve">全表重算</sys:String>
+    <sys:String x:Key="Phrase046" xml:space="preserve">并行运行</sys:String>
+    <sys:String x:Key="Phrase047" xml:space="preserve">运行宏</sys:String>
+    <sys:String x:Key="Phrase048" xml:space="preserve">正在解析 VBA…</sys:String>
+    <sys:String x:Key="Phrase049" xml:space="preserve">读取失败，请查看运行控制台</sys:String>
+    <sys:String x:Key="Phrase050" xml:space="preserve">加载工作簿后显示可运行宏</sys:String>
+    <sys:String x:Key="Phrase051" xml:space="preserve">未找到公开无参宏</sys:String>
+    <sys:String x:Key="Phrase052" xml:space="preserve">没有匹配的宏</sys:String>
+    <sys:String x:Key="Phrase053" xml:space="preserve">切换宏失败。</sys:String>
+    <sys:String x:Key="Phrase054" xml:space="preserve">等待运行</sys:String>
+    <sys:String x:Key="Phrase055" xml:space="preserve">源码预览</sys:String>
+    <sys:String x:Key="Phrase056" xml:space="preserve">公式体检</sys:String>
+    <sys:String x:Key="Phrase057" xml:space="preserve">离线体检未完成。</sys:String>
+    <sys:String x:Key="Phrase058" xml:space="preserve">公式统计不可用，按解压大小和宏结构估算并发。</sys:String>
+    <sys:String x:Key="Phrase059" xml:space="preserve">结果目录不存在。</sys:String>
+    <sys:String x:Key="Phrase060" xml:space="preserve">结果文件不存在，可能已移动或删除。</sys:String>
+    <sys:String x:Key="Phrase061" xml:space="preserve">打开结果失败。</sys:String>
+    <sys:String x:Key="Phrase062" xml:space="preserve">已保存运行日志 </sys:String>
+    <sys:String x:Key="Phrase063" xml:space="preserve">日志保存失败 </sys:String>
+    <sys:String x:Key="Phrase064" xml:space="preserve">解析宏</sys:String>
+    <sys:String x:Key="Phrase065" xml:space="preserve">个可运行宏</sys:String>
+    <sys:String x:Key="Phrase066" xml:space="preserve">离线解析</sys:String>
+    <sys:String x:Key="Phrase067" xml:space="preserve">。预警仅检查源码中的固定工作表名。</sys:String>
+    <sys:String x:Key="Phrase068" xml:space="preserve">已读取磁盘上的保存版本。若在 Excel 中修改了工作簿，请保存后重新拖入。</sys:String>
+    <sys:String x:Key="Phrase069" xml:space="preserve">解析失败</sys:String>
+    <sys:String x:Key="Phrase070" xml:space="preserve">无法读取工作簿。</sys:String>
+    <sys:String x:Key="Phrase071" xml:space="preserve">正在中止</sys:String>
+    <sys:String x:Key="Phrase072" xml:space="preserve">已请求中止，正在清理本次计算副本。</sys:String>
+    <sys:String x:Key="Phrase073" xml:space="preserve">文件已发生变化，请重新加载后再运行。</sys:String>
+    <sys:String x:Key="Phrase074" xml:space="preserve">最大迭代次数请输入 100 至 10000 之间的整数。</sys:String>
+    <sys:String x:Key="Phrase075" xml:space="preserve">收敛误差需为正数，例如 1E-10 或 0.000001。</sys:String>
+    <sys:String x:Key="Phrase076" xml:space="preserve">[内存提示]</sys:String>
+    <sys:String x:Key="Phrase077" xml:space="preserve">，内存压力可能增大。保留请求</sys:String>
+    <sys:String x:Key="Phrase078" xml:space="preserve">模型 </sys:String>
+    <sys:String x:Key="Phrase079" xml:space="preserve">列式直算</sys:String>
+    <sys:String x:Key="Phrase080" xml:space="preserve">请求 </sys:String>
+    <sys:String x:Key="Phrase081" xml:space="preserve">条计算线程</sys:String>
+    <sys:String x:Key="Phrase082" xml:space="preserve">最大迭代次数</sys:String>
+    <sys:String x:Key="Phrase083" xml:space="preserve">目标 </sys:String>
+    <sys:String x:Key="Phrase084" xml:space="preserve">宏模式保留公式可重算，仅对后台副本执行安全的静态替换。</sys:String>
+    <sys:String x:Key="Phrase085" xml:space="preserve">全表重算期间保持源工作簿的事件关闭。</sys:String>
+    <sys:String x:Key="Phrase086" xml:space="preserve">未启用迭代，超线性外推不参与本次计算。</sys:String>
+    <sys:String x:Key="Phrase087" xml:space="preserve">超线性外推加速已开启。逐锚点混合容差 </sys:String>
+    <sys:String x:Key="Phrase088" xml:space="preserve">，未达标记录实际档位。</sys:String>
+    <sys:String x:Key="Phrase089" xml:space="preserve">未启用外推求解，按当前 Excel 迭代参数计算。</sys:String>
+    <sys:String x:Key="Phrase090" xml:space="preserve">。每个计算点预计减少 </sys:String>
+    <sys:String x:Key="Phrase091" xml:space="preserve">次重复调用（各处均执行一次时）。</sys:String>
+    <sys:String x:Key="Phrase092" xml:space="preserve">准备计算副本</sys:String>
+    <sys:String x:Key="Phrase093" xml:space="preserve">含部分异常 · 请核对日志</sys:String>
+    <sys:String x:Key="Phrase094" xml:space="preserve">完成 · 含发散点</sys:String>
+    <sys:String x:Key="Phrase095" xml:space="preserve">完成 · 无数据变化</sys:String>
+    <sys:String x:Key="Phrase096" xml:space="preserve">完成 · 含精度降级</sys:String>
+    <sys:String x:Key="Phrase097" xml:space="preserve">运行完成</sys:String>
+    <sys:String x:Key="Phrase098" xml:space="preserve">完成 · 原生抽样通过</sys:String>
+    <sys:String x:Key="Phrase099" xml:space="preserve">本次回写</sys:String>
+    <sys:String x:Key="Phrase100" xml:space="preserve">张表，用时</sys:String>
+    <sys:String x:Key="Phrase101" xml:space="preserve">已中止</sys:String>
+    <sys:String x:Key="Phrase102" xml:space="preserve">运行已中止，用时</sys:String>
+    <sys:String x:Key="Phrase103" xml:space="preserve">。未生成结果文件。</sys:String>
+    <sys:String x:Key="Phrase104" xml:space="preserve">检查配置</sys:String>
+    <sys:String x:Key="Phrase105" xml:space="preserve">存在漏算分片，结果不完整</sys:String>
+    <sys:String x:Key="Phrase106" xml:space="preserve">运行失败</sys:String>
+    <sys:String x:Key="Phrase107" xml:space="preserve">清理后台进程失败。</sys:String>
+    <sys:String x:Key="Phrase108" xml:space="preserve">正在关闭</sys:String>
+    <sys:String x:Key="Phrase109" xml:space="preserve">系统</sys:String>
+    <sys:String x:Key="Phrase110" xml:space="preserve">引擎</sys:String>
+    <sys:String x:Key="Phrase111" xml:space="preserve">验真</sys:String>
+    <sys:String x:Key="Phrase112" xml:space="preserve">完成</sys:String>
+    <sys:String x:Key="Phrase113" xml:space="preserve">弹窗</sys:String>
+    <sys:String x:Key="Phrase114" xml:space="preserve">错误</sys:String>
+    <sys:String x:Key="Phrase115" xml:space="preserve">信息</sys:String>
+    <sys:String x:Key="Phrase116" xml:space="preserve">预警</sys:String>
+    <sys:String x:Key="Phrase117" xml:space="preserve">正在计算 · 已完成</sys:String>
+    <sys:String x:Key="Phrase118" xml:space="preserve">等待首步</sys:String>
+    <sys:String x:Key="Phrase119" xml:space="preserve">均摊</sys:String>
+    <sys:String x:Key="Phrase120" xml:space="preserve">活跃 Worker</sys:String>
+    <sys:String x:Key="Phrase121" xml:space="preserve">单进程预计用量已超出内存预算，建议先释放内存</sys:String>
+    <sys:String x:Key="Phrase122" xml:space="preserve">按解压大小</sys:String>
+    <sys:String x:Key="Phrase123" xml:space="preserve">预估</sys:String>
+    <sys:String x:Key="Phrase124" xml:space="preserve">无迭代标记</sys:String>
+    <sys:String x:Key="Phrase125" xml:space="preserve">高易失或重函数迭代</sys:String>
+    <sys:String x:Key="Phrase126" xml:space="preserve">高区间依赖迭代</sys:String>
+    <sys:String x:Key="Phrase127" xml:space="preserve">中型迭代</sys:String>
+    <sys:String x:Key="Phrase128" xml:space="preserve">轻量迭代</sys:String>
+    <sys:String x:Key="Phrase129" xml:space="preserve">重型迭代</sys:String>
+    <sys:String x:Key="Phrase130" xml:space="preserve">减少缓存争抢</sys:String>
+    <sys:String x:Key="Phrase131" xml:space="preserve">没有可独立调度的计算循环</sys:String>
+    <sys:String x:Key="Phrase132" xml:space="preserve">分摊进程启动开销</sys:String>
+    <sys:String x:Key="Phrase133" xml:space="preserve">上次写入占比较高</sys:String>
+    <sys:String x:Key="Phrase134" xml:space="preserve">未读取到可用物理内存 · 建议串行</sys:String>
+    <sys:String x:Key="Phrase135" xml:space="preserve">按内存预算建议</sys:String>
+    <sys:String x:Key="Phrase136" xml:space="preserve">共享数据预计</sys:String>
+    <sys:String x:Key="Phrase137" xml:space="preserve">可用内存偏紧</sys:String>
+    <sys:String x:Key="Phrase138" xml:space="preserve">列式检查引用完成</sys:String>
+    <sys:String x:Key="Phrase139" xml:space="preserve">共享公式格</sys:String>
+    <sys:String x:Key="Phrase140" xml:space="preserve">公式格</sys:String>
+    <sys:String x:Key="Phrase141" xml:space="preserve">已归并</sys:String>
+    <sys:String x:Key="Phrase142" xml:space="preserve">个列块</sys:String>
+    <sys:String x:Key="Phrase143" xml:space="preserve">独立模板</sys:String>
+    <sys:String x:Key="Phrase144" xml:space="preserve">调度边</sys:String>
+    <sys:String x:Key="Phrase145" xml:space="preserve">列枢纽</sys:String>
+    <sys:String x:Key="Phrase146" xml:space="preserve">枢纽边</sys:String>
+    <sys:String x:Key="Phrase147" xml:space="preserve">复核候选环</sys:String>
+    <sys:String x:Key="Phrase148" xml:space="preserve">拓扑分层</sys:String>
+    <sys:String x:Key="Phrase149" xml:space="preserve">静态候选环路</sys:String>
+    <sys:String x:Key="Phrase150" xml:space="preserve">其中依赖条件分支</sys:String>
+    <sys:String x:Key="Phrase151" xml:space="preserve">可哈希聚合</sys:String>
+    <sys:String x:Key="Phrase152" xml:space="preserve">可哈希查表</sys:String>
+    <sys:String x:Key="Phrase153" xml:space="preserve">动态引用</sys:String>
+    <sys:String x:Key="Phrase154" xml:space="preserve">需兜底</sys:String>
+    <sys:String x:Key="Phrase155" xml:space="preserve">未解析表名</sys:String>
+    <sys:String x:Key="Phrase156" xml:space="preserve">原始</sys:String>
+    <sys:String x:Key="Phrase157" xml:space="preserve">正在扫描工作表</sys:String>
+    <sys:String x:Key="Phrase158" xml:space="preserve">正在分析</sys:String>
+    <sys:String x:Key="Phrase159" xml:space="preserve">检查引用</sys:String>
+    <sys:String x:Key="Phrase160" xml:space="preserve">分析循环与建立二进制母本</sys:String>
+    <sys:String x:Key="Phrase161" xml:space="preserve">工作表</sys:String>
+    <sys:String x:Key="Phrase162" xml:space="preserve">个公式</sys:String>
+    <sys:String x:Key="Phrase163" xml:space="preserve">万公式</sys:String>
+    <sys:String x:Key="Phrase164" xml:space="preserve">公式</sys:String>
+    <sys:String x:Key="Phrase165" xml:space="preserve">预计</sys:String>
+    <sys:String x:Key="Phrase166" xml:space="preserve">建议</sys:String>
+    <sys:String x:Key="Phrase167" xml:space="preserve">将按</sys:String>
+    <sys:String x:Key="Phrase168" xml:space="preserve">核执行</sys:String>
+    <sys:String x:Key="Phrase169" xml:space="preserve"> 核</sys:String>
+    <sys:String x:Key="Phrase170" xml:space="preserve"> 步</sys:String>
+    <sys:String x:Key="Phrase171" xml:space="preserve"> 次</sys:String>
+    <sys:String x:Key="Phrase172" xml:space="preserve"> 块</sys:String>
+    <sys:String x:Key="Phrase173" xml:space="preserve"> 层</sys:String>
+    <sys:String x:Key="Phrase174" xml:space="preserve">/步</sys:String>
+    <sys:String x:Key="Phrase175" xml:space="preserve">已就绪</sys:String>
+    <sys:String x:Key="Phrase176" xml:space="preserve">已输出</sys:String>
+    <sys:String x:Key="Phrase177" xml:space="preserve">运行 </sys:String>
+    <sys:String x:Key="Phrase178" xml:space="preserve">实际计算进程</sys:String>
+    <sys:String x:Key="Phrase179" xml:space="preserve">检查点</sys:String>
+    <sys:String x:Key="Phrase180" xml:space="preserve">副本静音</sys:String>
+    <sys:String x:Key="Phrase181" xml:space="preserve">副本剪枝</sys:String>
+    <sys:String x:Key="Phrase182" xml:space="preserve">按需启动</sys:String>
+    <sys:String x:Key="Phrase183" xml:space="preserve">分片启动</sys:String>
+    <sys:String x:Key="Phrase184" xml:space="preserve">循环锚点</sys:String>
+    <sys:String x:Key="Phrase185" xml:space="preserve">静态寻环</sys:String>
+    <sys:String x:Key="Phrase186" xml:space="preserve">动态寻环</sys:String>
+    <sys:String x:Key="Phrase187" xml:space="preserve">精度汇总</sys:String>
+    <sys:String x:Key="Phrase188" xml:space="preserve">外推求解统计</sys:String>
+    <sys:String x:Key="Phrase189" xml:space="preserve">进程清理</sys:String>
+    <sys:String x:Key="Phrase190" xml:space="preserve">自动选择</sys:String>
+    <sys:String x:Key="Phrase191" xml:space="preserve">自动降为</sys:String>
+    <sys:String x:Key="Phrase192" xml:space="preserve">写入</sys:String>
+    <sys:String x:Key="Phrase193" xml:space="preserve">读取</sys:String>
+    <sys:String x:Key="Phrase194" xml:space="preserve">重算</sys:String>
+    <sys:String x:Key="Phrase195" xml:space="preserve">计算步</sys:String>
+    <sys:String x:Key="Phrase196" xml:space="preserve">正在计算</sys:String>
+    <sys:String x:Key="Phrase197" xml:space="preserve">正在</sys:String>
+    <sys:String x:Key="Phrase198" xml:space="preserve">合并结果</sys:String>
+    <sys:String x:Key="Phrase199" xml:space="preserve">结果回写</sys:String>
+    <sys:String x:Key="Phrase200" xml:space="preserve">正在载入</sys:String>
+    <sys:String x:Key="Phrase201" xml:space="preserve">等待</sys:String>
+    <sys:String x:Key="Phrase202" xml:space="preserve">个 </sys:String>
+    <sys:String x:Key="Phrase203" xml:space="preserve">第 </sys:String>
+    <sys:String x:Key="Phrase204" xml:space="preserve"> 行</sys:String>
+    <sys:String x:Key="Phrase205" xml:space="preserve">仅 </sys:String>
+    <sys:String x:Key="Phrase206" xml:space="preserve">、</sys:String>
+    <sys:String x:Key="Phrase207" xml:space="preserve">（</sys:String>
+    <sys:String x:Key="Phrase208" xml:space="preserve">）</sys:String>
+    <sys:String x:Key="Phrase209" xml:space="preserve">，</sys:String>
+    <sys:String x:Key="Phrase210" xml:space="preserve">。</sys:String>
+    <sys:String x:Key="PreferenceError" xml:space="preserve">无法保存语言偏好。</sys:String>
+    <sys:String x:Key="MorePrepare" xml:space="preserve">读取已保存的工作簿</sys:String>
+    <sys:String x:Key="MoreLaunching" xml:space="preserve">正在启动 </sys:String>
+    <sys:String x:Key="MoreInstances" xml:space="preserve">个 Excel 实例</sys:String>
+    <sys:String x:Key="MoreMerge" xml:space="preserve">按坐标合并变更</sys:String>
+    <sys:String x:Key="MoreWriteCopy" xml:space="preserve">正在写入结果副本</sys:String>
+    <sys:String x:Key="MoreQuit" xml:space="preserve">正在关闭后台 Excel</sys:String>
+    <sys:String x:Key="MoreSave" xml:space="preserve">校验并保存</sys:String>
+    <sys:String x:Key="MorePublish" xml:space="preserve">正在发布结果</sys:String>
+    <sys:String x:Key="MoreRead" xml:space="preserve">读取工作簿</sys:String>
+    <sys:String x:Key="MoreEval" xml:space="preserve">列块求值</sys:String>
+    <sys:String x:Key="MoreStream" xml:space="preserve">流式写入公式缓存</sys:String>
+    <sys:String x:Key="MoreNativeAudit" xml:space="preserve">Excel 原生抽样复核</sys:String>
+    <sys:String x:Key="MoreLarge" xml:space="preserve">大型迭代</sys:String>
+    <sys:String x:Key="MoreMute" xml:space="preserve">静音</sys:String>
+    <sys:String x:Key="MoreCompact" xml:space="preserve">瘦身</sys:String>
+    <sys:String x:Key="MoreUp" xml:space="preserve">，上浮一档</sys:String>
+    <sys:String x:Key="MoreNeedsIteration" xml:space="preserve">迭代计算</sys:String>
+    <sys:String x:Key="MoreViewOnly" xml:space="preserve">仅视图操作</sys:String>
+    <sys:String x:Key="MoreNoLoop" xml:space="preserve">未找到可安全分片的计算循环</sys:String>
+    <sys:String x:Key="MoreNoCalculate" xml:space="preserve">未找到可接管的 Calculate</sys:String>
+    <sys:String x:Key="MoreStatic" xml:space="preserve">静态</sys:String>
+    <sys:String x:Key="MoreDynamic" xml:space="preserve">动态</sys:String>
+    <sys:String x:Key="MoreReference" xml:space="preserve">引用</sys:String>
+    <sys:String x:Key="MoreLoop" xml:space="preserve">循环</sys:String>
+    <sys:String x:Key="MoreSheetName" xml:space="preserve">表名</sys:String>
+    <sys:String x:Key="MoreBudget" xml:space="preserve">内存预算</sys:String>
+    <sys:String x:Key="MoreReading" xml:space="preserve">已读取</sys:String>
+    <sys:String x:Key="MoreTrust" xml:space="preserve">仅运行可信来源的宏</sys:String>
+    <sys:String x:Key="MoreNoVba" xml:space="preserve">无可运行宏</sys:String>
+    <sys:String x:Key="MoreTiming" xml:space="preserve">耗时</sys:String>
+    <sys:String x:Key="MoreHash" xml:space="preserve">哈希</sys:String>
+    <sys:String x:Key="MoreUnresolved" xml:space="preserve">未解析</sys:String>
+    <sys:String x:Key="MoreDetails" xml:space="preserve">明细</sys:String>
+    <sys:String x:Key="MoreTabs" xml:space="preserve">张表</sys:String>
+    <sys:String x:Key="MoreRefresh" xml:space="preserve">刷新</sys:String>
+    <sys:String x:Key="MoreReady" xml:space="preserve">就绪</sys:String>
+    <sys:String x:Key="MoreCumulative" xml:space="preserve">总计</sys:String>
+    <sys:String x:Key="MoreInvocation" xml:space="preserve">调用</sys:String>
+    <sys:String x:Key="MoreWriteBack" xml:space="preserve">写回</sys:String>
+    <sys:String x:Key="MoreUnverified" xml:space="preserve">无法确认</sys:String>
+    <sys:String x:Key="MoreAlert" xml:space="preserve">注意</sys:String>
+    <sys:String x:Key="MoreNotAvailable" xml:space="preserve">不可用</sys:String>
+    <sys:String x:Key="MoreRemaining" xml:space="preserve">余量</sys:String>
+    <sys:String x:Key="MoreUsage" xml:space="preserve">可用内存</sys:String>
+    <sys:String x:Key="MoreRisk" xml:space="preserve">无法安全分片</sys:String>
+    <sys:String x:Key="MoreFailed" xml:space="preserve">失败</sys:String>
+    <sys:String x:Key="MoreReadOnly" xml:space="preserve">只读共享</sys:String>
+    <sys:String x:Key="Reason00" xml:space="preserve">不可分片</sys:String>
+    <sys:String x:Key="Reason01" xml:space="preserve">行过程未找到含 Calculate 的循环</sys:String>
+    <sys:String x:Key="Reason02" xml:space="preserve">行过程未找到可安全分片的计算循环</sys:String>
+    <sys:String x:Key="Reason03" xml:space="preserve">分片模块名冲突</sys:String>
+    <sys:String x:Key="Reason04" xml:space="preserve">分片语法分析超时</sys:String>
+    <sys:String x:Key="Reason05" xml:space="preserve">行多输出游标要求唯一计算循环并关闭事件</sys:String>
+    <sys:String x:Key="Reason06" xml:space="preserve">行被调用过程存在跨步状态或动态控制流</sys:String>
+    <sys:String x:Key="Reason07" xml:space="preserve">行含跳转、声明或跨步状态</sys:String>
+    <sys:String x:Key="Reason08" xml:space="preserve">数组下标依赖分片内赋值或复杂表达式</sys:String>
+    <sys:String x:Key="Reason09" xml:space="preserve">工作簿已关闭</sys:String>
+    <sys:String x:Key="Reason10" xml:space="preserve">工作台已就绪</sys:String>
+    <sys:String x:Key="Reason11" xml:space="preserve">重算前</sys:String>
+    <sys:String x:Key="Reason12" xml:space="preserve">进行中</sys:String>
+    <sys:String x:Key="Reason13" xml:space="preserve">等待运行</sys:String>
+    <sys:String x:Key="Reason14" xml:space="preserve">个计算步</sys:String>
+    <sys:String x:Key="Reason15" xml:space="preserve">已完成</sys:String>
+    <sys:String x:Key="Reason16" xml:space="preserve">等待首步</sys:String>
+    <sys:String x:Key="Reason17" xml:space="preserve">迭代已关闭</sys:String>
+    <sys:String x:Key="Reason18" xml:space="preserve">个分片</sys:String>
+    <sys:String x:Key="Reason19" xml:space="preserve">个按钮</sys:String>
+    <sys:String x:Key="Reason20" xml:space="preserve">按钮绑定</sys:String>
+    <sys:String x:Key="Reason21" xml:space="preserve">跨表</sys:String>
+    <sys:String x:Key="Reason22" xml:space="preserve">逐格</sys:String>
+    <sys:String x:Key="Reason23" xml:space="preserve">预览</sys:String>
+    <sys:String x:Key="Reason24" xml:space="preserve">建议先释放内存</sys:String>
+    <sys:String x:Key="Reason25" xml:space="preserve">副本</sys:String>
+    <sys:String x:Key="Reason26" xml:space="preserve">跨步状态</sys:String>
+    <sys:String x:Key="Reason27" xml:space="preserve">参与动态写入</sys:String>
+    <sys:String x:Key="Reason28" xml:space="preserve">不可并行</sys:String>
+    <sys:String x:Key="ConfirmMacros">自动确认宏弹窗（仅限可信工作簿）</sys:String>
+    <sys:String x:Key="ConfirmRisk">默认关闭。自动确认可能允许宏修改外部文件。危险措辞检测不能识别所有风险，仅可用于已审阅的可信宏。</sys:String>
+    <sys:String x:Key="RecoveryFailed">未能还原 Excel 的 AccessVBOM 设置。请检查信任中心和恢复记录。</sys:String>
+</ResourceDictionary>

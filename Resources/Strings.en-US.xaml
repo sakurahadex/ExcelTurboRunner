@@ -1,0 +1,357 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Browse" xml:space="preserve">Open file</sys:String>
+    <sys:String x:Key="Reload" xml:space="preserve">Reload</sys:String>
+    <sys:String x:Key="ReloadTip" xml:space="preserve">Read the latest saved workbook from disk</sys:String>
+    <sys:String x:Key="Release" xml:space="preserve">Unload</sys:String>
+    <sys:String x:Key="ReleaseTip" xml:space="preserve">Cancel inspection and release the workbook</sys:String>
+    <sys:String x:Key="Macros" xml:space="preserve">Macros</sys:String>
+    <sys:String x:Key="Search" xml:space="preserve">Find a macro or module</sys:String>
+    <sys:String x:Key="ButtonBound" xml:space="preserve">[Button]</sys:String>
+    <sys:String x:Key="Iteration" xml:space="preserve">Iteration</sys:String>
+    <sys:String x:Key="Iterate" xml:space="preserve">Iterative calculation</sys:String>
+    <sys:String x:Key="Limit" xml:space="preserve">Maximum iterations</sys:String>
+    <sys:String x:Key="LimitTip" xml:space="preserve">Enter an integer from 100 to 10000</sys:String>
+    <sys:String x:Key="Tolerance" xml:space="preserve">Maximum change</sys:String>
+    <sys:String x:Key="ToleranceTip" xml:space="preserve">Enter a decimal or scientific notation, e.g. 1E-10 or 0.000001</sys:String>
+    <sys:String x:Key="Presets" xml:space="preserve">⚡ Presets</sys:String>
+    <sys:String x:Key="Customize" xml:space="preserve">Customize the options below</sys:String>
+    <sys:String x:Key="MacroMode" xml:space="preserve">Macro &amp; Iteration</sys:String>
+    <sys:String x:Key="ColumnMode" xml:space="preserve">Columnar Engine</sys:String>
+    <sys:String x:Key="HybridMode" xml:space="preserve">Hybrid Engine</sys:String>
+    <sys:String x:Key="Audit" xml:space="preserve">Excel Sample Audit</sys:String>
+    <sys:String x:Key="AuditTip" xml:space="preserve">Columnar mode checks individual cells automatically. Enable a separate read-only Excel audit of the output.</sys:String>
+    <sys:String x:Key="CopyTip" xml:space="preserve">Copy the current preview</sys:String>
+    <sys:String x:Key="Copy" xml:space="preserve">Copy</sys:String>
+    <sys:String x:Key="ReadOnly" xml:space="preserve">Read only</sys:String>
+    <sys:String x:Key="Choose" xml:space="preserve">Select a macro to preview its VBA code</sys:String>
+    <sys:String x:Key="Workers" xml:space="preserve">Workers</sys:String>
+    <sys:String x:Key="Serial" xml:space="preserve">1 · Serial</sys:String>
+    <sys:String x:Key="Two" xml:space="preserve">2 cores</sys:String>
+    <sys:String x:Key="Four" xml:space="preserve">4 cores</sys:String>
+    <sys:String x:Key="Eight" xml:space="preserve">8 cores</sys:String>
+    <sys:String x:Key="Solver" xml:space="preserve">Superlinear Extrapolation (Aitken / Anderson)</sys:String>
+    <sys:String x:Key="SolverTip" xml:space="preserve">Requires iteration. Above a residual of 1E-6, try native Excel iteration. Check the Run Log for missed targets.</sys:String>
+    <sys:String x:Key="KeepBest" xml:space="preserve">Keep and log the best result.</sys:String>
+    <sys:String x:Key="Fold" xml:space="preserve">Fold consecutive Calculate calls</sys:String>
+    <sys:String x:Key="Optimize" xml:space="preserve">Optimize working copy</sys:String>
+    <sys:String x:Key="OptimizeTip" xml:space="preserve">Index and bound formula ranges.</sys:String>
+    <sys:String x:Key="Thin" xml:space="preserve">Compact sheets over 1,000 rows</sys:String>
+    <sys:String x:Key="ThinTip" xml:space="preserve">Formulas in first 10 rows only.</sys:String>
+    <sys:String x:Key="Events" xml:space="preserve">Enable worksheet events</sys:String>
+    <sys:String x:Key="EventsTip" xml:space="preserve">Events run only during macro execution, never during loading or saving.</sys:String>
+    <sys:String x:Key="Trust" xml:space="preserve">Use trusted files. Events can change other cells.</sys:String>
+    <sys:String x:Key="Slim" xml:space="preserve">Slim copy</sys:String>
+    <sys:String x:Key="SlimTip" xml:space="preserve">Remove printer settings and disable external link updates in the copy.</sys:String>
+    <sys:String x:Key="Redraw" xml:space="preserve">Freeze display</sys:String>
+    <sys:String x:Key="Independent" xml:space="preserve">Parallel steps must be independent.</sys:String>
+    <sys:String x:Key="Console" xml:space="preserve">Run console</sys:String>
+    <sys:String x:Key="ClearTip" xml:space="preserve">Clear the console</sys:String>
+    <sys:String x:Key="Clear" xml:space="preserve">Clear</sys:String>
+    <sys:String x:Key="ExportTip" xml:space="preserve">Export accuracy, exceptions and the timeline for the last run</sys:String>
+    <sys:String x:Key="Export" xml:space="preserve">Save Run Log</sys:String>
+    <sys:String x:Key="OpenTip" xml:space="preserve">Open in a new Excel instance. Shift-click to locate the file in Explorer.</sys:String>
+    <sys:String x:Key="Open" xml:space="preserve">Open result</sys:String>
+    <sys:String x:Key="Elapsed" xml:space="preserve">Elapsed</sys:String>
+    <sys:String x:Key="SpeedTip" xml:space="preserve">Total shard time divided by parallel execution time, excluding startup and merge.</sys:String>
+    <sys:String x:Key="Speed" xml:space="preserve">Est. speedup</sys:String>
+    <sys:String x:Key="Folder" xml:space="preserve">Open folder</sys:String>
+    <sys:String x:Key="Stop" xml:space="preserve">Stop</sys:String>
+    <sys:String x:Key="StopTip" xml:space="preserve">Stop the run and discard unfinished output</sys:String>
+    <sys:String x:Key="Switch" xml:space="preserve">中文</sys:String>
+    <sys:String x:Key="SwitchTip" xml:space="preserve">切换到简体中文</sys:String>
+    <sys:String x:Key="Fatal" xml:space="preserve">An error occurred. Background workers have been closed.</sys:String>
+    <sys:String x:Key="ReportFilter" xml:space="preserve">Markdown document|*.md|Text file|*.txt</sys:String>
+    <sys:String x:Key="ChooseFile" xml:space="preserve">Choose an Excel workbook</sys:String>
+    <sys:String x:Key="WorkbookFilter" xml:space="preserve">Excel workbook|*.xlsm;*.xlsb;*.xlsx</sys:String>
+    <sys:String x:Key="Phrase000" xml:space="preserve">Drop an Excel workbook here</sys:String>
+    <sys:String x:Key="Phrase001" xml:space="preserve">.xlsm / .xlsb / .xlsx · Read-only source</sys:String>
+    <sys:String x:Key="Phrase002" xml:space="preserve">Ready. Select a local workbook. Only run macros you trust.</sys:String>
+    <sys:String x:Key="Phrase003" xml:space="preserve">Preview copied.</sys:String>
+    <sys:String x:Key="Phrase004" xml:space="preserve">Drop one .xlsm, .xlsb or .xlsx file when idle.</sys:String>
+    <sys:String x:Key="Phrase005" xml:space="preserve">Drop an .xlsm, .xlsb or .xlsx workbook.</sys:String>
+    <sys:String x:Key="Phrase006" xml:space="preserve">Workbook unloaded.</sys:String>
+    <sys:String x:Key="Phrase007" xml:space="preserve">Offline workbook inspection</sys:String>
+    <sys:String x:Key="Phrase008" xml:space="preserve">Scanning formulas and cross-sheet references…</sys:String>
+    <sys:String x:Key="Phrase009" xml:space="preserve">Select a macro to check calls</sys:String>
+    <sys:String x:Key="Phrase010" xml:space="preserve">Workbook macros will not run.</sys:String>
+    <sys:String x:Key="Phrase011" xml:space="preserve">No consecutive calls found</sys:String>
+    <sys:String x:Key="Phrase012" xml:space="preserve">repeated runs</sys:String>
+    <sys:String x:Key="Phrase013" xml:space="preserve">one call per run</sys:String>
+    <sys:String x:Key="Phrase014" xml:space="preserve">Inspection</sys:String>
+    <sys:String x:Key="Phrase015" xml:space="preserve">button links</sys:String>
+    <sys:String x:Key="Phrase016" xml:space="preserve">warnings</sys:String>
+    <sys:String x:Key="Phrase017" xml:space="preserve">[Missing sheets: </sys:String>
+    <sys:String x:Key="Phrase018" xml:space="preserve">Built-in</sys:String>
+    <sys:String x:Key="Phrase019" xml:space="preserve">⚡ Recalculate (no macros)</sys:String>
+    <sys:String x:Key="Phrase020" xml:space="preserve">Based on formulas, memory and macro structure</sys:String>
+    <sys:String x:Key="Phrase021" xml:space="preserve">Serial only · 1 core</sys:String>
+    <sys:String x:Key="Phrase022" xml:space="preserve">Manual</sys:String>
+    <sys:String x:Key="Phrase023" xml:space="preserve">recommended</sys:String>
+    <sys:String x:Key="Phrase024" xml:space="preserve">Recommended</sys:String>
+    <sys:String x:Key="Phrase025" xml:space="preserve">Unknown</sys:String>
+    <sys:String x:Key="Phrase026" xml:space="preserve">– disable events for multi-range sharding</sys:String>
+    <sys:String x:Key="Phrase027" xml:space="preserve">Limited memory. </sys:String>
+    <sys:String x:Key="Phrase028" xml:space="preserve">Using</sys:String>
+    <sys:String x:Key="Phrase029" xml:space="preserve">Compute threads</sys:String>
+    <sys:String x:Key="Phrase030" xml:space="preserve">Physical cores</sys:String>
+    <sys:String x:Key="Phrase031" xml:space="preserve">Logical CPUs</sys:String>
+    <sys:String x:Key="Phrase032" xml:space="preserve">Available RAM</sys:String>
+    <sys:String x:Key="Phrase033" xml:space="preserve">Uncompressed</sys:String>
+    <sys:String x:Key="Phrase034" xml:space="preserve">Shared columns and hash indexes</sys:String>
+    <sys:String x:Key="Phrase035" xml:space="preserve">Per worker</sys:String>
+    <sys:String x:Key="Phrase036" xml:space="preserve">Estimated capacity</sys:String>
+    <sys:String x:Key="Phrase037" xml:space="preserve">workers</sys:String>
+    <sys:String x:Key="Phrase038" xml:space="preserve">Ranges/lookups</sys:String>
+    <sys:String x:Key="Phrase039" xml:space="preserve">Volatile/expensive</sys:String>
+    <sys:String x:Key="Phrase040" xml:space="preserve">. Memory figures are estimates.</sys:String>
+    <sys:String x:Key="Phrase041" xml:space="preserve">Idle · 0 workers</sys:String>
+    <sys:String x:Key="Phrase042" xml:space="preserve">Running · </sys:String>
+    <sys:String x:Key="Phrase043" xml:space="preserve">workers</sys:String>
+    <sys:String x:Key="Phrase044" xml:space="preserve">Running</sys:String>
+    <sys:String x:Key="Phrase045" xml:space="preserve">Recalculate</sys:String>
+    <sys:String x:Key="Phrase046" xml:space="preserve">Run parallel</sys:String>
+    <sys:String x:Key="Phrase047" xml:space="preserve">Run macro</sys:String>
+    <sys:String x:Key="Phrase048" xml:space="preserve">Reading VBA…</sys:String>
+    <sys:String x:Key="Phrase049" xml:space="preserve">Read failed. Check the console.</sys:String>
+    <sys:String x:Key="Phrase050" xml:space="preserve">Open a workbook to list macros</sys:String>
+    <sys:String x:Key="Phrase051" xml:space="preserve">No public parameterless macros</sys:String>
+    <sys:String x:Key="Phrase052" xml:space="preserve">No matching macros</sys:String>
+    <sys:String x:Key="Phrase053" xml:space="preserve">Could not select macro. </sys:String>
+    <sys:String x:Key="Phrase054" xml:space="preserve">Ready</sys:String>
+    <sys:String x:Key="Phrase055" xml:space="preserve">Source preview</sys:String>
+    <sys:String x:Key="Phrase056" xml:space="preserve">Formula inspection</sys:String>
+    <sys:String x:Key="Phrase057" xml:space="preserve">Offline inspection incomplete. </sys:String>
+    <sys:String x:Key="Phrase058" xml:space="preserve">Formula count unavailable. Using file size and macro structure.</sys:String>
+    <sys:String x:Key="Phrase059" xml:space="preserve">Result folder not found.</sys:String>
+    <sys:String x:Key="Phrase060" xml:space="preserve">Result missing. It may have moved or been deleted.</sys:String>
+    <sys:String x:Key="Phrase061" xml:space="preserve">Could not open result. </sys:String>
+    <sys:String x:Key="Phrase062" xml:space="preserve">Run log saved to </sys:String>
+    <sys:String x:Key="Phrase063" xml:space="preserve">Could not save the log. </sys:String>
+    <sys:String x:Key="Phrase064" xml:space="preserve">Reading macros</sys:String>
+    <sys:String x:Key="Phrase065" xml:space="preserve">runnable macros</sys:String>
+    <sys:String x:Key="Phrase066" xml:space="preserve">Offline scan</sys:String>
+    <sys:String x:Key="Phrase067" xml:space="preserve">. Warnings cover literal sheet names only.</sys:String>
+    <sys:String x:Key="Phrase068" xml:space="preserve">Loaded the saved file. Save changes in Excel and reload to include them.</sys:String>
+    <sys:String x:Key="Phrase069" xml:space="preserve">Read failed</sys:String>
+    <sys:String x:Key="Phrase070" xml:space="preserve">Could not read workbook. </sys:String>
+    <sys:String x:Key="Phrase071" xml:space="preserve">Stopping</sys:String>
+    <sys:String x:Key="Phrase072" xml:space="preserve">Stop requested. Releasing working copies.</sys:String>
+    <sys:String x:Key="Phrase073" xml:space="preserve">The file changed. Reload before running.</sys:String>
+    <sys:String x:Key="Phrase074" xml:space="preserve">Enter an iteration limit between 100 and 10000.</sys:String>
+    <sys:String x:Key="Phrase075" xml:space="preserve">Enter a positive tolerance such as 1E-10 or 0.000001.</sys:String>
+    <sys:String x:Key="Phrase076" xml:space="preserve">[Memory]</sys:String>
+    <sys:String x:Key="Phrase077" xml:space="preserve">. Memory usage may increase. Keeping</sys:String>
+    <sys:String x:Key="Phrase078" xml:space="preserve">Model </sys:String>
+    <sys:String x:Key="Phrase079" xml:space="preserve">Columnar</sys:String>
+    <sys:String x:Key="Phrase080" xml:space="preserve">Requested </sys:String>
+    <sys:String x:Key="Phrase081" xml:space="preserve">threads</sys:String>
+    <sys:String x:Key="Phrase082" xml:space="preserve">Max iterations</sys:String>
+    <sys:String x:Key="Phrase083" xml:space="preserve">Target </sys:String>
+    <sys:String x:Key="Phrase084" xml:space="preserve">Formulas remain editable. Static substitutions apply only to worker copies.</sys:String>
+    <sys:String x:Key="Phrase085" xml:space="preserve">Workbook events are disabled during recalculation.</sys:String>
+    <sys:String x:Key="Phrase086" xml:space="preserve">Iteration is off. Extrapolation will not run.</sys:String>
+    <sys:String x:Key="Phrase087" xml:space="preserve">Extrapolation enabled. Per-anchor tolerance </sys:String>
+    <sys:String x:Key="Phrase088" xml:space="preserve">. Missed targets are logged.</sys:String>
+    <sys:String x:Key="Phrase089" xml:space="preserve">Extrapolation is off. Using Excel iteration settings.</sys:String>
+    <sys:String x:Key="Phrase090" xml:space="preserve">. Estimated saving per step: </sys:String>
+    <sys:String x:Key="Phrase091" xml:space="preserve">calls if each site runs once.</sys:String>
+    <sys:String x:Key="Phrase092" xml:space="preserve">Preparing working copies</sys:String>
+    <sys:String x:Key="Phrase093" xml:space="preserve">Some errors · Check log</sys:String>
+    <sys:String x:Key="Phrase094" xml:space="preserve">Complete · Divergence detected</sys:String>
+    <sys:String x:Key="Phrase095" xml:space="preserve">Complete · No changes</sys:String>
+    <sys:String x:Key="Phrase096" xml:space="preserve">Complete · Reduced accuracy</sys:String>
+    <sys:String x:Key="Phrase097" xml:space="preserve">Complete</sys:String>
+    <sys:String x:Key="Phrase098" xml:space="preserve">Complete · Excel audit passed</sys:String>
+    <sys:String x:Key="Phrase099" xml:space="preserve">Sheets written:</sys:String>
+    <sys:String x:Key="Phrase100" xml:space="preserve">in</sys:String>
+    <sys:String x:Key="Phrase101" xml:space="preserve">Stopped</sys:String>
+    <sys:String x:Key="Phrase102" xml:space="preserve">Stopped after</sys:String>
+    <sys:String x:Key="Phrase103" xml:space="preserve">. No output saved.</sys:String>
+    <sys:String x:Key="Phrase104" xml:space="preserve">Check settings</sys:String>
+    <sys:String x:Key="Phrase105" xml:space="preserve">Missing shards · Incomplete results</sys:String>
+    <sys:String x:Key="Phrase106" xml:space="preserve">Run failed</sys:String>
+    <sys:String x:Key="Phrase107" xml:space="preserve">Worker cleanup failed. </sys:String>
+    <sys:String x:Key="Phrase108" xml:space="preserve">Closing</sys:String>
+    <sys:String x:Key="Phrase109" xml:space="preserve">System</sys:String>
+    <sys:String x:Key="Phrase110" xml:space="preserve">Engine</sys:String>
+    <sys:String x:Key="Phrase111" xml:space="preserve">Audit</sys:String>
+    <sys:String x:Key="Phrase112" xml:space="preserve">Done</sys:String>
+    <sys:String x:Key="Phrase113" xml:space="preserve">Dialog</sys:String>
+    <sys:String x:Key="Phrase114" xml:space="preserve">Error</sys:String>
+    <sys:String x:Key="Phrase115" xml:space="preserve">Info</sys:String>
+    <sys:String x:Key="Phrase116" xml:space="preserve">Warn</sys:String>
+    <sys:String x:Key="Phrase117" xml:space="preserve">Computed</sys:String>
+    <sys:String x:Key="Phrase118" xml:space="preserve">Waiting for first step</sys:String>
+    <sys:String x:Key="Phrase119" xml:space="preserve">Avg.</sys:String>
+    <sys:String x:Key="Phrase120" xml:space="preserve">Active</sys:String>
+    <sys:String x:Key="Phrase121" xml:space="preserve">One worker may exceed available memory. Free memory first.</sys:String>
+    <sys:String x:Key="Phrase122" xml:space="preserve">Uncompressed</sys:String>
+    <sys:String x:Key="Phrase123" xml:space="preserve">estimate</sys:String>
+    <sys:String x:Key="Phrase124" xml:space="preserve">No iteration</sys:String>
+    <sys:String x:Key="Phrase125" xml:space="preserve">Volatile or expensive formulas</sys:String>
+    <sys:String x:Key="Phrase126" xml:space="preserve">Range-heavy iteration</sys:String>
+    <sys:String x:Key="Phrase127" xml:space="preserve">Medium iteration</sys:String>
+    <sys:String x:Key="Phrase128" xml:space="preserve">Light iteration</sys:String>
+    <sys:String x:Key="Phrase129" xml:space="preserve">Heavy iteration</sys:String>
+    <sys:String x:Key="Phrase130" xml:space="preserve">Reduce cache contention</sys:String>
+    <sys:String x:Key="Phrase131" xml:space="preserve">No independent calculation loop</sys:String>
+    <sys:String x:Key="Phrase132" xml:space="preserve">Limit startup overhead</sys:String>
+    <sys:String x:Key="Phrase133" xml:space="preserve">High write cost on previous run</sys:String>
+    <sys:String x:Key="Phrase134" xml:space="preserve">RAM unknown · Use serial mode</sys:String>
+    <sys:String x:Key="Phrase135" xml:space="preserve">Memory-based recommendation</sys:String>
+    <sys:String x:Key="Phrase136" xml:space="preserve">Estimated shared data</sys:String>
+    <sys:String x:Key="Phrase137" xml:space="preserve">Limited RAM</sys:String>
+    <sys:String x:Key="Phrase138" xml:space="preserve">Column dependency scan</sys:String>
+    <sys:String x:Key="Phrase139" xml:space="preserve">Shared formulas</sys:String>
+    <sys:String x:Key="Phrase140" xml:space="preserve">Formula cells</sys:String>
+    <sys:String x:Key="Phrase141" xml:space="preserve">Merged</sys:String>
+    <sys:String x:Key="Phrase142" xml:space="preserve">blocks</sys:String>
+    <sys:String x:Key="Phrase143" xml:space="preserve">Templates</sys:String>
+    <sys:String x:Key="Phrase144" xml:space="preserve">Edges</sys:String>
+    <sys:String x:Key="Phrase145" xml:space="preserve">Hubs</sys:String>
+    <sys:String x:Key="Phrase146" xml:space="preserve">Hub edges</sys:String>
+    <sys:String x:Key="Phrase147" xml:space="preserve">Refined cycles</sys:String>
+    <sys:String x:Key="Phrase148" xml:space="preserve">DAG depth</sys:String>
+    <sys:String x:Key="Phrase149" xml:space="preserve">Potential cycles</sys:String>
+    <sys:String x:Key="Phrase150" xml:space="preserve">Conditional</sys:String>
+    <sys:String x:Key="Phrase151" xml:space="preserve">Hash aggregation</sys:String>
+    <sys:String x:Key="Phrase152" xml:space="preserve">Hash lookup</sys:String>
+    <sys:String x:Key="Phrase153" xml:space="preserve">Dynamic references</sys:String>
+    <sys:String x:Key="Phrase154" xml:space="preserve">Fallback</sys:String>
+    <sys:String x:Key="Phrase155" xml:space="preserve">Unresolved sheets</sys:String>
+    <sys:String x:Key="Phrase156" xml:space="preserve">Original</sys:String>
+    <sys:String x:Key="Phrase157" xml:space="preserve">Scanning sheet</sys:String>
+    <sys:String x:Key="Phrase158" xml:space="preserve">Analyzing</sys:String>
+    <sys:String x:Key="Phrase159" xml:space="preserve">Check references</sys:String>
+    <sys:String x:Key="Phrase160" xml:space="preserve">Analyzing cycles and preparing master</sys:String>
+    <sys:String x:Key="Phrase161" xml:space="preserve">Sheets</sys:String>
+    <sys:String x:Key="Phrase162" xml:space="preserve">formulas</sys:String>
+    <sys:String x:Key="Phrase163" xml:space="preserve">×10,000 formulas</sys:String>
+    <sys:String x:Key="Phrase164" xml:space="preserve">Formulas</sys:String>
+    <sys:String x:Key="Phrase165" xml:space="preserve">Estimated</sys:String>
+    <sys:String x:Key="Phrase166" xml:space="preserve">Suggested</sys:String>
+    <sys:String x:Key="Phrase167" xml:space="preserve">Using</sys:String>
+    <sys:String x:Key="Phrase168" xml:space="preserve">cores</sys:String>
+    <sys:String x:Key="Phrase169" xml:space="preserve"> cores</sys:String>
+    <sys:String x:Key="Phrase170" xml:space="preserve"> steps</sys:String>
+    <sys:String x:Key="Phrase171" xml:space="preserve"> calls</sys:String>
+    <sys:String x:Key="Phrase172" xml:space="preserve"> blocks</sys:String>
+    <sys:String x:Key="Phrase173" xml:space="preserve"> levels</sys:String>
+    <sys:String x:Key="Phrase174" xml:space="preserve">/step</sys:String>
+    <sys:String x:Key="Phrase175" xml:space="preserve">ready</sys:String>
+    <sys:String x:Key="Phrase176" xml:space="preserve">Saved</sys:String>
+    <sys:String x:Key="Phrase177" xml:space="preserve">Run </sys:String>
+    <sys:String x:Key="Phrase178" xml:space="preserve">Workers</sys:String>
+    <sys:String x:Key="Phrase179" xml:space="preserve">Checkpoint</sys:String>
+    <sys:String x:Key="Phrase180" xml:space="preserve">Muted sheets</sys:String>
+    <sys:String x:Key="Phrase181" xml:space="preserve">Formula pruning</sys:String>
+    <sys:String x:Key="Phrase182" xml:space="preserve">On-demand startup</sys:String>
+    <sys:String x:Key="Phrase183" xml:space="preserve">Shard started</sys:String>
+    <sys:String x:Key="Phrase184" xml:space="preserve">Cycle anchor</sys:String>
+    <sys:String x:Key="Phrase185" xml:space="preserve">Static cycle analysis</sys:String>
+    <sys:String x:Key="Phrase186" xml:space="preserve">Runtime cycle analysis</sys:String>
+    <sys:String x:Key="Phrase187" xml:space="preserve">Accuracy summary</sys:String>
+    <sys:String x:Key="Phrase188" xml:space="preserve">Solver statistics</sys:String>
+    <sys:String x:Key="Phrase189" xml:space="preserve">Worker cleanup</sys:String>
+    <sys:String x:Key="Phrase190" xml:space="preserve">Auto-selected</sys:String>
+    <sys:String x:Key="Phrase191" xml:space="preserve">Reduced to</sys:String>
+    <sys:String x:Key="Phrase192" xml:space="preserve">Write</sys:String>
+    <sys:String x:Key="Phrase193" xml:space="preserve">Read</sys:String>
+    <sys:String x:Key="Phrase194" xml:space="preserve">Recalculate</sys:String>
+    <sys:String x:Key="Phrase195" xml:space="preserve">steps</sys:String>
+    <sys:String x:Key="Phrase196" xml:space="preserve">Computing</sys:String>
+    <sys:String x:Key="Phrase197" xml:space="preserve">Running</sys:String>
+    <sys:String x:Key="Phrase198" xml:space="preserve">Merge output</sys:String>
+    <sys:String x:Key="Phrase199" xml:space="preserve">Writing output</sys:String>
+    <sys:String x:Key="Phrase200" xml:space="preserve">Loading</sys:String>
+    <sys:String x:Key="Phrase201" xml:space="preserve">Waiting</sys:String>
+    <sys:String x:Key="Phrase202" xml:space="preserve">&#160;</sys:String>
+    <sys:String x:Key="Phrase203" xml:space="preserve">Line </sys:String>
+    <sys:String x:Key="Phrase204" xml:space="preserve">&#160;</sys:String>
+    <sys:String x:Key="Phrase205" xml:space="preserve">Only </sys:String>
+    <sys:String x:Key="Phrase206" xml:space="preserve">, </sys:String>
+    <sys:String x:Key="Phrase207" xml:space="preserve">(</sys:String>
+    <sys:String x:Key="Phrase208" xml:space="preserve">)</sys:String>
+    <sys:String x:Key="Phrase209" xml:space="preserve">, </sys:String>
+    <sys:String x:Key="Phrase210" xml:space="preserve">.</sys:String>
+    <sys:String x:Key="PreferenceError" xml:space="preserve">Could not save the language preference.</sys:String>
+    <sys:String x:Key="MorePrepare" xml:space="preserve">Reading saved workbook</sys:String>
+    <sys:String x:Key="MoreLaunching" xml:space="preserve">Starting </sys:String>
+    <sys:String x:Key="MoreInstances" xml:space="preserve">Excel instances</sys:String>
+    <sys:String x:Key="MoreMerge" xml:space="preserve">Merging by cell address</sys:String>
+    <sys:String x:Key="MoreWriteCopy" xml:space="preserve">Writing result</sys:String>
+    <sys:String x:Key="MoreQuit" xml:space="preserve">Closing background Excel</sys:String>
+    <sys:String x:Key="MoreSave" xml:space="preserve">Checking and saving</sys:String>
+    <sys:String x:Key="MorePublish" xml:space="preserve">Publishing result</sys:String>
+    <sys:String x:Key="MoreRead" xml:space="preserve">Reading workbook</sys:String>
+    <sys:String x:Key="MoreEval" xml:space="preserve">Evaluating columns</sys:String>
+    <sys:String x:Key="MoreStream" xml:space="preserve">Streaming formula caches</sys:String>
+    <sys:String x:Key="MoreNativeAudit" xml:space="preserve">Excel Sample Audit</sys:String>
+    <sys:String x:Key="MoreLarge" xml:space="preserve">Large iterative workload</sys:String>
+    <sys:String x:Key="MoreMute" xml:space="preserve">muted</sys:String>
+    <sys:String x:Key="MoreCompact" xml:space="preserve">compacted</sys:String>
+    <sys:String x:Key="MoreUp" xml:space="preserve">, higher tier</sys:String>
+    <sys:String x:Key="MoreNeedsIteration" xml:space="preserve">iteration</sys:String>
+    <sys:String x:Key="MoreViewOnly" xml:space="preserve">view only</sys:String>
+    <sys:String x:Key="MoreNoLoop" xml:space="preserve">No safe loop to shard</sys:String>
+    <sys:String x:Key="MoreNoCalculate" xml:space="preserve">No eligible Calculate call</sys:String>
+    <sys:String x:Key="MoreStatic" xml:space="preserve">static</sys:String>
+    <sys:String x:Key="MoreDynamic" xml:space="preserve">dynamic</sys:String>
+    <sys:String x:Key="MoreReference" xml:space="preserve">reference</sys:String>
+    <sys:String x:Key="MoreLoop" xml:space="preserve">loop</sys:String>
+    <sys:String x:Key="MoreSheetName" xml:space="preserve">sheet name</sys:String>
+    <sys:String x:Key="MoreBudget" xml:space="preserve">memory budget</sys:String>
+    <sys:String x:Key="MoreReading" xml:space="preserve">Read</sys:String>
+    <sys:String x:Key="MoreTrust" xml:space="preserve">Run trusted macros only</sys:String>
+    <sys:String x:Key="MoreNoVba" xml:space="preserve">No runnable macros</sys:String>
+    <sys:String x:Key="MoreTiming" xml:space="preserve">Elapsed</sys:String>
+    <sys:String x:Key="MoreHash" xml:space="preserve">hash</sys:String>
+    <sys:String x:Key="MoreUnresolved" xml:space="preserve">unresolved</sys:String>
+    <sys:String x:Key="MoreDetails" xml:space="preserve">details</sys:String>
+    <sys:String x:Key="MoreTabs" xml:space="preserve">sheets</sys:String>
+    <sys:String x:Key="MoreRefresh" xml:space="preserve">refresh</sys:String>
+    <sys:String x:Key="MoreReady" xml:space="preserve">ready</sys:String>
+    <sys:String x:Key="MoreCumulative" xml:space="preserve">total</sys:String>
+    <sys:String x:Key="MoreInvocation" xml:space="preserve">calls</sys:String>
+    <sys:String x:Key="MoreWriteBack" xml:space="preserve">write back</sys:String>
+    <sys:String x:Key="MoreUnverified" xml:space="preserve">unverified</sys:String>
+    <sys:String x:Key="MoreAlert" xml:space="preserve">Notice</sys:String>
+    <sys:String x:Key="MoreNotAvailable" xml:space="preserve">unavailable</sys:String>
+    <sys:String x:Key="MoreRemaining" xml:space="preserve">headroom</sys:String>
+    <sys:String x:Key="MoreUsage" xml:space="preserve">available memory</sys:String>
+    <sys:String x:Key="MoreRisk" xml:space="preserve">Cannot shard safely</sys:String>
+    <sys:String x:Key="MoreFailed" xml:space="preserve">failed</sys:String>
+    <sys:String x:Key="MoreReadOnly" xml:space="preserve">read-only shared access</sys:String>
+    <sys:String x:Key="Reason00" xml:space="preserve">Serial only</sys:String>
+    <sys:String x:Key="Reason01" xml:space="preserve">– no loop with Calculate</sys:String>
+    <sys:String x:Key="Reason02" xml:space="preserve">– no safe calculation loop</sys:String>
+    <sys:String x:Key="Reason03" xml:space="preserve">Shard module name conflict</sys:String>
+    <sys:String x:Key="Reason04" xml:space="preserve">Sharding analysis timed out</sys:String>
+    <sys:String x:Key="Reason05" xml:space="preserve">– multiple outputs require a single calculation loop and events off</sys:String>
+    <sys:String x:Key="Reason06" xml:space="preserve">– called procedure has shared state or dynamic control flow</sys:String>
+    <sys:String x:Key="Reason07" xml:space="preserve">– jump, declaration or cross-step state</sys:String>
+    <sys:String x:Key="Reason08" xml:space="preserve">Array index depends on a local assignment or complex expression</sys:String>
+    <sys:String x:Key="Reason09" xml:space="preserve">Workbook closed</sys:String>
+    <sys:String x:Key="Reason10" xml:space="preserve">Ready</sys:String>
+    <sys:String x:Key="Reason11" xml:space="preserve">Before recalculation</sys:String>
+    <sys:String x:Key="Reason12" xml:space="preserve">Running</sys:String>
+    <sys:String x:Key="Reason13" xml:space="preserve">Ready</sys:String>
+    <sys:String x:Key="Reason14" xml:space="preserve">steps</sys:String>
+    <sys:String x:Key="Reason15" xml:space="preserve">Completed</sys:String>
+    <sys:String x:Key="Reason16" xml:space="preserve">Waiting for the first step</sys:String>
+    <sys:String x:Key="Reason17" xml:space="preserve">Iteration off</sys:String>
+    <sys:String x:Key="Reason18" xml:space="preserve">shards</sys:String>
+    <sys:String x:Key="Reason19" xml:space="preserve">buttons</sys:String>
+    <sys:String x:Key="Reason20" xml:space="preserve">Button link</sys:String>
+    <sys:String x:Key="Reason21" xml:space="preserve">cross-sheet</sys:String>
+    <sys:String x:Key="Reason22" xml:space="preserve">per cell</sys:String>
+    <sys:String x:Key="Reason23" xml:space="preserve">preview</sys:String>
+    <sys:String x:Key="Reason24" xml:space="preserve">free memory first</sys:String>
+    <sys:String x:Key="Reason25" xml:space="preserve">working copy</sys:String>
+    <sys:String x:Key="Reason26" xml:space="preserve">cross-step state</sys:String>
+    <sys:String x:Key="Reason27" xml:space="preserve">used in a dynamic write</sys:String>
+    <sys:String x:Key="Reason28" xml:space="preserve">serial only</sys:String>
+    <sys:String x:Key="ConfirmMacros">Auto-confirm (trusted macros only)</sys:String>
+    <sys:String x:Key="ConfirmRisk">Off by default. Approval can allow external file changes. Risk detection is incomplete. Only use with reviewed macros.</sys:String>
+    <sys:String x:Key="RecoveryFailed">Failed to restore AccessVBOM. Review Excel Trust Center settings and the recovery record.</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>ExcelTurboRunner</Product>
+    <Authors>YuTianyi</Authors>
+    <Copyright>Copyright (c) 2026 YuTianyi</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RollForward Condition="'$(SelfContained)' != 'true'">Major</RollForward>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained Condition="'$(SelfContained)' == ''">false</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract Condition="'$(PublishSingleFile)' == 'true'">true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+    <PublishDir Condition="'$(PublishSingleFile)' != 'true' and '$(SelfContained)' != 'true'">bin\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\ExcelTurboRunner-win-x64\</PublishDir>
+    <PublishDir Condition="'$(PublishSingleFile)' == 'true' and '$(SelfContained)' != 'true'">bin\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\single-light\</PublishDir>
+    <PublishDir Condition="'$(PublishSingleFile)' == 'true' and '$(SelfContained)' == 'true'">bin\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\single-portable\</PublishDir>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**;ColumnarTests/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets/app.ico;Assets/tiantian-logo.png" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="OpenMcdf" Version="3.4.0" />
+  </ItemGroup>
+
+  <!-- The console suites intentionally keep Excel and private fixtures opt-in. -->
+  <Target Name="RunSyntheticChecks" AfterTargets="VSTest" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <Checks>$(MSBuildProjectDirectory)\bin\OfflineChecks</Checks>
+    </PropertyGroup>
+    <Exec Command="dotnet publish Tests/InteropSmoke.csproj -c $(Configuration) -p:NuGetAudit=false --self-contained false -o &quot;$(Checks)\macro&quot;" />
+    <Exec Command="dotnet publish ColumnarTests/M2.csproj -c $(Configuration) -p:NuGetAudit=false --self-contained false -o &quot;$(Checks)\column&quot;" />
+    <Exec Command="&quot;$(Checks)\macro\InteropSmoke.exe&quot; --engine" />
+    <Exec Command="&quot;$(Checks)\macro\InteropSmoke.exe&quot; --parser" />
+    <Exec Command="&quot;$(Checks)\column\M2.exe&quot; small" />
+    <Exec Command="&quot;$(Checks)\column\M2.exe&quot; m3" />
+    <Exec Command="&quot;$(Checks)\column\M2.exe&quot; m21" />
+  </Target>
+</Project>

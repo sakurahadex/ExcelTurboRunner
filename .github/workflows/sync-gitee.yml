@@ -1,0 +1,49 @@
+name: Sync to Gitee
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-gitee
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Prepare local branches from GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git for-each-ref --format='%(refname:strip=3) %(objectname) %(symref)' refs/remotes/origin/ |
+          while read -r branch oid symref; do
+            if [[ -z "$symref" ]]; then
+              git update-ref "refs/heads/$branch" "$oid"
+            fi
+          done
+
+      - name: Sync branches and tags
+        shell: bash
+        env:
+          GITEE_USERNAME: ${{ secrets.GITEE_USERNAME }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          : "${GITEE_USERNAME:?Set GITEE_USERNAME in repository secrets}"
+          : "${GITEE_TOKEN:?Set GITEE_TOKEN in repository secrets}"
+          git -c credential.helper= \
+              -c 'credential.helper=!f() { if [ "$1" = get ]; then printf "username=%s\npassword=%s\n" "$GITEE_USERNAME" "$GITEE_TOKEN"; fi; }; f' \
+              push "https://gitee.com/${GITEE_USERNAME}/ExcelTurboRunner.git" \
+              'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
